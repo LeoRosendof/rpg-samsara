@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://openrouter.ai; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#121016">
+  <title>Samsara RPG</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="titles">
+      <h1 id="title">Samsara RPG</h1>
+      <span id="subtitle"></span>
+    </div>
+  </header>
+
+  <main id="chat"></main>
+
+  <footer id="composer">
+    <div id="status" role="status" hidden></div>
+    <div class="toolbar">
+      <select id="realm" aria-label="Reino ativo"></select>
+      <button id="toggle-quick" class="ghost" type="button">Ações</button>
+    </div>
+    <div id="quick"></div>
+    <form id="form">
+      <textarea id="input" rows="1" placeholder="O que você faz?" aria-label="Sua ação"></textarea>
+      <button id="send" type="submit" class="primary">Enviar</button>
+    </form>
+  </footer>
+
+  <section id="panel" hidden>
+    <div class="panel-head">
+      <h2 id="panel-title"></h2>
+      <button id="panel-close" class="ghost" type="button">Fechar</button>
+    </div>
+    <div id="panel-body"></div>
+  </section>
+
+  <nav>
+    <button data-tab="game" type="button" class="on">Jogo</button>
+    <button data-tab="sheet" type="button">Ficha</button>
+    <button data-tab="memory" type="button">Memória</button>
+    <button data-tab="worlds" type="button">Mundos</button>
+    <button data-tab="config" type="button">Config</button>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
