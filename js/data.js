@@ -51,7 +51,7 @@ export const SHEET_FIELDS = [
 export const PRESET_SHEET = {
   nome: 'Leo, conhecido como o Andarilho Misterioso',
   conceito: 'Andarilho errante que luta canalizando o poder dos 6 Reinos do Budismo (Samsara).',
-  aparencia: 'Estatura mediana (1,72 m), cabelos pretos, corpo magro e forte. Roupas simples, sem armas. Carrega um rosário de contas escuras, com seis contas maiores, uma para cada Reino.',
+  aparencia: 'Estatura mediana (1,72 m), pele morena, cabelos pretos curtos e espetados, olhos pretos, estreitos e afiados, corpo magro e forte. Roupa escura e simples, de gola alta, sem armas. Carrega um rosário de contas escuras, com seis contas maiores, uma para cada Reino.',
   personalidade: 'Reservado, observador, compassivo sem ser ingênuo.',
   historico: 'Caminha há anos entre terras, carregando algo que ainda não conseguiu expiar.',
   objetivos: 'Compreender o ciclo do Samsara e o próprio lugar nele.',

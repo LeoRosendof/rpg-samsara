@@ -1,41 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
-      <stop offset="0" stop-color="#4a3b55"/>
-      <stop offset="1" stop-color="#16121c"/>
-    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b5a86"/>
+      <stop offset="1" stop-color="#1a1524"/>
+    </linearGradient>
   </defs>
   <rect width="200" height="200" fill="url(#bg)"/>
-  <circle cx="100" cy="86" r="70" fill="none" stroke="#c9974b" stroke-width="2" opacity=".45"/>
-  <!-- roupa simples -->
-  <path d="M26 200c4-38 30-54 56-60h36c26 6 52 22 56 60z" fill="#5d5348"/>
-  <path d="M82 140l18 42 18-42-7-3H89z" fill="#b98560"/>
-  <path d="M80 141l24 59h-22L62 150zM120 141l-24 59h22l20-50z" fill="#70655780"/>
+  <path d="M-10 60L70 0M130 200l80-66" stroke="#fff" stroke-opacity=".07" stroke-width="18"/>
+
   <!-- pescoço -->
-  <path d="M87 112h26v28q-13 12-26 0z" fill="#b98560"/>
-  <!-- cabelo atrás -->
-  <path d="M56 88c-6-40 16-62 44-62s50 22 44 62l-3 32-14-14H73l-14 14z" fill="#121014"/>
-  <!-- rosto -->
-  <path d="M68 76c0-20 14-32 32-32s32 12 32 32v10c0 24-18 42-32 42s-32-18-32-42z" fill="#d29d74"/>
-  <ellipse cx="67" cy="90" rx="5" ry="9" fill="#c48f68"/>
-  <ellipse cx="133" cy="90" rx="5" ry="9" fill="#c48f68"/>
-  <!-- franja -->
-  <path d="M64 86c-4-30 12-48 36-48s40 16 36 48c-4-14-8-20-14-26-6 10-22 16-40 15l5-9c-10 4-18 9-23 20z" fill="#121014"/>
-  <!-- olhos, sobrancelhas, nariz, boca -->
-  <path d="M77 81q9-5 17-1M106 80q8-4 17 1" fill="none" stroke="#1b1416" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M79 91q7-5 14 0-7 4-14 0zM107 91q7-5 14 0-7 4-14 0z" fill="#f1e6da"/>
-  <circle cx="86" cy="91" r="2.8" fill="#1b1416"/>
-  <circle cx="114" cy="91" r="2.8" fill="#1b1416"/>
-  <path d="M100 92l-3 14q3 3 7 1" fill="none" stroke="#9c6a4b" stroke-width="2" stroke-linecap="round"/>
-  <path d="M90 115q10 3 20 0" fill="none" stroke="#7e4a39" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M85 116h30v40H85z" fill="#a9704b"/>
+  <path d="M85 122q15 16 30 2v12q-15 12-30 0z" fill="#86533a"/>
+
+  <!-- rosto: queixo afiado, pele morena -->
+  <path d="M64 70L66 104L78 123L94 137Q100 141 106 137L122 123L134 104L136 70Q128 40 100 40Q72 40 64 70z" fill="#bd825a" stroke="#1a1216" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M134 74l0 30-12 19-16 14q14-18 19-34 4-16 2-32z" fill="#a46c49"/>
+  <!-- orelhas -->
+  <path d="M65 86q-10-6-9 7t11 17zM135 86q10-6 9 7t-11 17z" fill="#bd825a" stroke="#1a1216" stroke-width="2"/>
+
+  <!-- olhos estreitos e afiados -->
+  <path d="M73 89l22 5-4 7-12-1z" fill="#f6f1ec"/>
+  <path d="M127 89l-22 5 4 7 12-1z" fill="#f6f1ec"/>
+  <path d="M82 91.5l9 2-1.5 6.5h-6z" fill="#0d0b10"/>
+  <path d="M118 91.5l-9 2 1.5 6.5h6z" fill="#0d0b10"/>
+  <circle cx="86" cy="94.5" r="1.3" fill="#fff"/>
+  <circle cx="113" cy="94.5" r="1.3" fill="#fff"/>
+  <path d="M70 87l26 6.5M130 87l-26 6.5" stroke="#0d0b10" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- sobrancelhas -->
+  <path d="M70 77l27 9-1 3-26-7zM130 77l-27 9 1 3 26-7z" fill="#0d0b10"/>
+  <!-- nariz e boca -->
+  <path d="M102 101l3 13-6 2" fill="none" stroke="#6f4029" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M89 125q11 1 22-4" fill="none" stroke="#3d2018" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- cabelo preto curto e espetado -->
+  <path d="M62 94L56 70L44 66L58 56L50 40L68 42L68 22L84 32L94 12L104 30L122 16L123 34L146 28L138 46L156 56L142 64L146 74L138 94L134 72L126 60L122 74L114 58L106 72L101 56L90 74L87 60L76 76L75 62L66 74z" fill="#0f0d12" stroke="#0f0d12" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M72 44l14-10-4 12zM98 38l8-12 1 16zM124 42l14-8-9 14z" fill="#3a3548"/>
+
+  <!-- uniforme escuro de gola alta -->
+  <path d="M14 200q6-44 46-55l18-8 22 20 22-20 18 8q40 11 46 55z" fill="#191b2b" stroke="#0a0a12" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M73 122L68 152L100 170L132 152L127 122Q114 140 100 142Q86 140 73 122z" fill="#232640" stroke="#0a0a12" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M100 142v58" stroke="#0a0a12" stroke-width="2.5"/>
+  <path d="M75 130q10 14 25 16t25-16" fill="none" stroke="#3d4166" stroke-width="2"/>
+  <path d="M34 172q10-18 28-22M166 172q-10-18-28-22" fill="none" stroke="#353957" stroke-width="3" stroke-linecap="round"/>
+
   <!-- rosário: seis contas maiores, uma para cada Reino -->
-  <path d="M76 138q-6 36 24 48 30-12 24-48" fill="none" stroke="#2a1c14" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 9"/>
-  <g fill="#3b2418" stroke="#c9974b" stroke-width="1.5">
-    <circle cx="73" cy="150" r="6"/>
-    <circle cx="77" cy="168" r="6"/>
-    <circle cx="90" cy="182" r="6"/>
-    <circle cx="110" cy="182" r="6"/>
-    <circle cx="123" cy="168" r="6"/>
-    <circle cx="127" cy="150" r="6"/>
+  <path d="M72 150Q66 192 100 195Q134 192 128 150" fill="none" stroke="#8a6a45" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 7"/>
+  <g fill="#5a3421" stroke="#e0ae5e" stroke-width="1.8">
+    <circle cx="71" cy="161" r="6"/>
+    <circle cx="75" cy="178" r="6"/>
+    <circle cx="88" cy="191" r="6"/>
+    <circle cx="112" cy="191" r="6"/>
+    <circle cx="125" cy="178" r="6"/>
+    <circle cx="129" cy="161" r="6"/>
   </g>
 </svg>
