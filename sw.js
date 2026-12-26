@@ -3,7 +3,7 @@ const CACHE = 'samsara-v1';
 const FILES = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/core.js', 'js/data.js', 'js/storage.js', 'js/api.js',
-  'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/leo.svg',
 ];
 
 self.addEventListener('install', (e) => {

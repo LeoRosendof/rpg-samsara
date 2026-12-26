@@ -23,8 +23,15 @@ h3 { font-size: 1rem; margin-top: 24px; margin-bottom: 8px; color: var(--accent)
 .msg { margin-bottom: 20px; }
 .msg .body { font-family: Georgia, "Times New Roman", serif; font-size: var(--size); line-height: 1.7; overflow-wrap: anywhere; }
 .msg .body p { margin: 0 0 .8em; white-space: pre-wrap; }
-.msg.user .body { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; font-family: inherit; }
-.msg.user .body p:last-child { margin: 0; }
+.msg.user .body { font-family: inherit; }
+.speech { display: flex; gap: 10px; align-items: flex-start; margin-bottom: .8em; }
+.speech.mine { justify-content: flex-end; margin: 0; }
+.balloon { min-width: 0; background: var(--surface); border-radius: 4px 14px 14px 14px; padding: 8px 14px; }
+.mine .balloon { border: 1px solid var(--accent); border-radius: 14px 4px 14px 14px; }
+.balloon p:last-child { margin: 0; }
+.who { display: block; color: var(--accent); font: 600 .8rem/1.4 system-ui, sans-serif; }
+button.avatar { flex: none; width: 46px; height: 46px; min-height: 0; padding: 0; border-radius: 50%; overflow: hidden; border: 1px solid var(--accent); font-weight: 600; }
+.avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .msg .actions { display: flex; gap: 4px; justify-content: flex-end; }
 .msg .actions button { font-size: .75rem; min-height: 32px; padding: 2px 10px; color: var(--muted); }
 .msg textarea { min-height: 40dvh; }

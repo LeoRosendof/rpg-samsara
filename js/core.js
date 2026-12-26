@@ -9,7 +9,7 @@ export function newCampaign({ name, worldId, worldPrompt, sheet, usesRealms }) {
     id: uid(), name, worldId, worldPrompt, sheet: { ...emptySheet(), ...sheet },
     usesRealms, realm: usesRealms ? 'humano' : '',
     memory: { summary: '', facts: '', npcs: '' }, summarized: 0,
-    messages: [], createdAt: now, updatedAt: now,
+    messages: [], avatars: {}, createdAt: now, updatedAt: now,
   };
 }
 
@@ -27,6 +27,7 @@ Regras:
 - Narre em segunda pessoa, no presente. Nunca decida ações, falas ou sentimentos do personagem do jogador.
 - Dê peso real às escolhas: há fracassos, custos e reviravoltas.
 - Dê voz e vontade próprias aos NPCs.
+- Toda fala de NPC vai num parágrafo próprio, separado por linha em branco, neste formato exato: @Nome: fala. Use sempre o mesmo nome para o mesmo NPC (antes de ele se apresentar, use uma descrição curta, como @Velho monge:). Só a fala vai nesse parágrafo; gestos e descrições ficam na narração. Não use esse formato para o personagem do jogador.
 - Respeite sempre a ficha e os fatos já estabelecidos.
 - Responda em 2 a 5 parágrafos e termine em um ponto que peça a decisão do jogador.
 - Você pode avançar a história por conta própria (acontecimentos, NPCs, passagem de tempo). Não liste opções de ação para o jogador.
@@ -116,7 +117,7 @@ export function parseSummary(text) {
 export function toMarkdown(c) {
   const sheet = SHEET_FIELDS.map(([k, label]) => `- **${label}:** ${c.sheet[k] || '-'}`).join('\n');
   const chat = c.messages
-    .map((m) => (m.role === 'user' ? `> **Você:** ${m.content.replace(/\n/g, '\n> ')}` : m.content))
+    .map((m) => (m.role === 'user' ? `> **Você:** ${m.content.replace(/\n/g, '\n> ')}` : m.content.replace(/^@([^:\n]{1,40}):/gm, '**$1:**')))
     .join('\n\n');
   return `# ${c.name}
 
@@ -160,6 +161,8 @@ export function importCampaign(raw) {
   out.realm = Object.hasOwn(REALMS, c.realm) ? c.realm : '';
   out.memory = { summary: text(c.memory?.summary), facts: text(c.memory?.facts), npcs: text(c.memory?.npcs) };
   out.messages = messages;
+  out.avatars = Object.fromEntries(Object.entries(c.avatars ?? {})
+    .filter(([, v]) => typeof v === 'string' && v.startsWith('data:image/')));
   out.summarized = Math.min(Math.max(0, Number(c.summarized) || 0), messages.length);
   return out;
 }

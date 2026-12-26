@@ -38,6 +38,59 @@ function prose(text) {
     })));
 }
 
+// ---------- rostos e balões ----------
+const PLAYER = 'player';
+const playerName = (c) => c.sheet.nome.split(',')[0].trim() || 'Você';
+
+function pickAvatar(c, key) {
+  h('input', { type: 'file', accept: 'image/*', onchange: async (e) => {
+    const [f] = e.target.files;
+    if (!f) return;
+    try {
+      const img = await createImageBitmap(f);
+      const side = Math.min(img.width, img.height);
+      const canvas = h('canvas', { width: 256, height: 256 });
+      canvas.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
+      (c.avatars ??= {})[key] = canvas.toDataURL('image/jpeg', 0.85);
+      await save(c);
+      renderChat(false);
+      if (tab === 'sheet') renderPanel();
+    } catch {
+      status('Não consegui abrir essa imagem.', true);
+    }
+  } }).click();
+}
+
+// Imagem escolhida pelo jogador, retrato padrão do Leo ou um círculo com a inicial.
+function avatar(c, key, name) {
+  const custom = c.avatars && Object.hasOwn(c.avatars, key) ? c.avatars[key] : null;
+  const src = custom ?? (key === PLAYER && /^leo\b/i.test(name) ? 'icons/leo.svg' : null);
+  const el = h('button', { type: 'button', className: 'avatar', title: `Trocar a imagem de ${name}`, ariaLabel: `Trocar a imagem de ${name}`, onclick: () => pickAvatar(c, key) },
+    src ? h('img', { src, alt: '' }) : name.charAt(0).toUpperCase());
+  if (!src) el.style.background = `hsl(${[...name].reduce((n, ch) => (n * 31 + ch.codePointAt(0)) % 360, 0)} 35% 32%)`;
+  return el;
+}
+
+// Narração em texto corrido; falas "@Nome: ..." viram balões.
+function narration(c, text) {
+  return text.split(/\n{2,}|\n(?=@)/).flatMap((block) => {
+    const speech = block.match(/^\s*@([^:\n]{1,40}):\s*([\s\S]+)$/);
+    if (!speech) return prose(block);
+    const name = speech[1].replace(/\*/g, '').trim();
+    return h('div', { className: 'speech' },
+      avatar(c, `npc:${name.toLowerCase()}`, name),
+      h('div', { className: 'balloon' }, h('span', { className: 'who' }, name), prose(speech[2])));
+  });
+}
+
+function messageBody(c, m) {
+  if (m.role === 'assistant') return h('div', { className: 'body' }, narration(c, m.content));
+  const name = playerName(c);
+  return h('div', { className: 'speech mine' },
+    h('div', { className: 'body balloon' }, h('span', { className: 'who' }, name), prose(m.content)),
+    avatar(c, PLAYER, name));
+}
+
 // ---------- persistência ----------
 async function save(c = current) {
   c.updatedAt = Date.now();
@@ -93,7 +146,7 @@ function messageEl(m) {
       }, 'primary')));
     return el;
   }
-  el.append(h('div', { className: 'body' }, prose(m.content)));
+  el.append(messageBody(current, m));
   if (!abort) el.append(h('div', { className: 'actions' }, button('Editar', () => { editing = m.id; renderChat(false); }, 'ghost')));
   return el;
 }
@@ -167,7 +220,7 @@ async function generate({ redo = false } = {}) {
   const draw = () => {
     frame = 0;
     const stick = chatEl.scrollHeight - chatEl.scrollTop - chatEl.clientHeight < 80;
-    body.replaceChildren(...prose(text));
+    body.replaceChildren(...narration(c, text));
     if (stick) chatEl.scrollTop = chatEl.scrollHeight;
   };
   let ok = false;
@@ -299,6 +352,10 @@ function sheetPanel() {
       renderChrome();
       renderPanel();
     })),
+    h('div', { className: 'row' },
+      avatar(c, PLAYER, playerName(c)),
+      button('Trocar retrato', () => pickAvatar(c, PLAYER)),
+      button('Retrato padrão', () => { delete c.avatars?.[PLAYER]; save(); renderPanel(); renderChat(false); })),
     checkbox('Este personagem usa os 6 Reinos', c.usesRealms, (on) => {
       c.usesRealms = on;
       if (!on) c.realm = '';
