@@ -31,6 +31,7 @@ Regras:
 - Respeite sempre a ficha e os fatos já estabelecidos.
 - Responda em 2 a 5 parágrafos e termine em um ponto que peça a decisão do jogador.
 - Você pode avançar a história por conta própria (acontecimentos, NPCs, passagem de tempo). Não liste opções de ação para o jogador.
+- Na mensagem do jogador, texto entre *asteriscos* é uma ação do personagem dele; o texto fora dos asteriscos é o que ele fala em voz alta. Se a mensagem não tiver nenhum asterisco, interprete pelo sentido.
 - Texto entre [colchetes] na mensagem do jogador é instrução fora do personagem.`,
     `## Mundo: ${world}\n${c.worldPrompt}`,
     `## Ficha do personagem\n${sheet}`,
