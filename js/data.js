@@ -9,11 +9,26 @@ export const WORLDS = {
     blurb: 'Reinos em guerra, estradas perigosas, juramentos e feras antigas.',
     prompt: 'Tom: aventura épica com os pés no chão. Vocabulário: feudal europeu (estalagem, suserano, juramento, ferreiro). Atmosfera: estradas enlameadas, vilas, castelos, ruínas de impérios. Perigos: bandidos, feras, intrigas nobres, guerra, feitiçaria temida.',
   },
-  japao: {
-    name: 'Japão Feudal',
-    blurb: 'Honra, lâminas, santuários e yokai à beira da estrada.',
-    prompt: 'Tom: contido, contemplativo, com violência súbita. Vocabulário: japonês feudal com moderação (ronin, daimyo, torii, sake). Atmosfera: estações do ano, arrozais, templos, etiqueta e honra. Perigos: samurais, clãs rivais, bandidos, yokai, oni, a desonra.',
+  reidemonio: {
+    name: 'Depois do Rei Demônio',
+    blurb: 'A guerra acabou há muito tempo. O que ficou foram as estradas, as lembranças e o que não morreu.',
+    prompt: `História: há 80 anos, quatro heróis atravessaram o mundo e derrotaram o Rei Demônio Vharzul em seu castelo no extremo norte, encerrando quase um século de guerra. Hoje os heróis são estátuas em praças, canções erradas em tavernas e, para alguns velhos, memória de infância.
+
+Mundo hoje: paz frágil, vilas reconstruídas, ruínas cobertas de musgo e flores. A magia é estudada como ofício, com feitiços grandiosos e outros pequenos (como um que só limpa ferrugem). O Norte continua perigoso, e dizem que além dele há um lugar onde é possível falar com os mortos. Humanos vivem pouco, elfos vivem séculos, e isso pesa em toda amizade.
+
+Apóstolos remanescentes (sete serviam Vharzul; alguns caíram, outros desapareceram):
+- Seraphe, a Mentirosa: compara o próprio poder com o de quem a enfrenta e escraviza quem tiver menos poder que ela, tomando a vontade da pessoa e transformando-a em serva. Seu exército é feito de quem ela subjugou. Antes de usar isso no personagem do jogador, deixe o perigo perceptível.
+- Gorm, o Paciente: selado numa montanha, e o selo está enfraquecendo.
+- Ilvane, a Colecionadora: guarda magias roubadas de magos mortos.
+- O Sem-Nome: ninguém lembra dele, porque ele apaga a lembrança.
+Demônios falam como pessoas, mas usam as palavras como isca e não sentem remorso.
+
+Tom: calmo, melancólico e caloroso. Viagens longas, pequenas tarefas pelo caminho, passagem do tempo e saudade; combates raros, mas intensos. Uma conversa à beira da fogueira vale tanto quanto uma batalha.
+
+Diretrizes: use apenas personagens e nomes originais, nunca os de obras existentes. Revele os Apóstolos aos poucos. A ligação do personagem do jogador com essa história não está definida: deixe que surja em jogo, sem inventar o passado dele.`,
   },
+  // Fora do menu; mantido para campanhas já criadas.
+  japao: { name: 'Japão Feudal', hidden: true, blurb: '', prompt: '' },
   cyberpunk: {
     name: 'Distópico / Cyberpunk',
     blurb: 'Néon, megacorporações e corpos pela metade de metal.',

@@ -422,7 +422,7 @@ function selectCampaign(c) {
 
 function worldsPanel() {
   const name = h('input', { placeholder: 'Ex.: A estrada de cinzas' });
-  const world = h('select', {}, Object.entries(WORLDS).map(([id, w]) => h('option', { value: id }, w.name)));
+  const world = h('select', {}, Object.entries(WORLDS).filter(([, w]) => !w.hidden).map(([id, w]) => h('option', { value: id }, w.name)));
   const blurb = h('p', { className: 'hint' });
   const prompt = h('textarea', { rows: 6 });
   const sheet = h('select', {},
